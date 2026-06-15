@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Meter ❤️</title>
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fecfef);
+    font-family:Arial,sans-serif;
+    text-align:center;
+}
+.card{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    width:90%;
+    max-width:600px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+h1{
+    color:#ff4d88;
+}
+#result{
+    font-size:2rem;
+    margin:25px 0;
+    color:#ff3366;
+    min-height:60px;
+}
+.main-btn{
+    padding:15px 30px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d88;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+.next-btn{
+    display:none;
+    margin-top:25px;
+    padding:10px 20px;
+    border:none;
+    border-radius:25px;
+    background:#ff85a2;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+.heart{
+    position:fixed;
+    font-size:25px;
+    animation:float 4s linear forwards;
+}
+@keyframes float{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-250px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>💖 How much u love me? 💖</h1>
+<div id="result">
+    Click the button to find out!
+</div>
+<button class="main-btn" onclick="measureLove()">
+    ❤️ Measure Love
+</button>
+<h3 id="finalMessage"></h3>
+<button
+    id="nextBtn"
+    class="next-btn"
+    onclick="window.location.href='4thpage.html'">
+    🎁 Open Surprise 
+</button>
+</div>
+<script>
+const levels = [
+"10% ❤️",
+"50% ❤️",
+"100% ❤️",
+"1000% ❤️",
+"1000000% ❤️",
+"999999999999% ❤️",
+"♾️ Infinite Love ❤️"
+];
+function measureLove(){
+    let result = document.getElementById("result");
+    let finalMessage = document.getElementById("finalMessage");
+    let i = 0;
+    let interval = setInterval(() => {
+        result.innerHTML = levels[i];
+        createHeart();
+        i++;
+        if(i >= levels.length){
+            clearInterval(interval);
+            finalMessage.innerHTML =
+            "Error: Moms love cannot be measured because it is infinite! ❤️🥰";
+            document.getElementById("nextBtn").style.display = "inline-block";
+        }
+    }, 700);
+}
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.bottom = "0px";
+    document.body.appendChild(heart);
+    setTimeout(()=>{
+        heart.remove();
+    },4000);
+}
+</script>
+</body>
+</html>

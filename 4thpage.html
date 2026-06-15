@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Memories ❤️</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#ff9a9e,#fecfef);
+    text-align:center;
+    padding:20px;
+}
+h1{
+    color:white;
+    font-size:3rem;
+    margin-bottom:20px;
+}
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    max-width:1000px;
+    margin:auto;
+}
+.gallery img{
+    width:100%;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.2);
+    transition:.3s;
+}
+.gallery img:hover{
+    transform:scale(1.05);
+}
+.message{
+    background:white;
+    max-width:700px;
+    margin:30px auto;
+    padding:25px;
+    border-radius:20px;
+}
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d88;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+</style>
+</head>
+<body>
+<h1>📸 Our Beautiful Memories ❤️</h1>
+<div class="gallery">
+    <img src="photo1.jpeg" alt="Memory 1">
+    <img src="photo2.jpeg" alt="Memory 2">
+    <img src="photo3.jpeg" alt="Memory 3">
+    <img src="photo4.jpeg" alt="Memory 4">
+	<img src="photo5.jpeg" alt="Memory 5">
+	<img src="photo6.jpeg" alt="Memory 6">
+</div>
+<div class="message">
+    <h2>To My Amazing Mom ❤️</h2>
+<p>
+Every picture tells a story, every memory brings a smile.
+Thank you for always being there for me through every moment.
+I cherish all our memories together and look forward to making many more.
+</p>
+<h3>Love, Anushka ❤️</h3>
+</div>
+<button onclick="window.location.href='5thpage.html'">
+🏠 Back to Start
+</button>
+</body>
+</html>

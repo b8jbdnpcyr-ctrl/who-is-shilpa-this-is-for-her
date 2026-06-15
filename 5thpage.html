@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For The Best Mom ❤️</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffd1dc);
+    font-family:'Arial',sans-serif;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+.card{
+    width:90%;
+    max-width:850px;
+    background:rgba(255,255,255,0.96);
+    padding:40px;
+    border-radius:30px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+    z-index:10;
+}
+h1{
+    color:#ff3366;
+    font-size:3rem;
+    animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+    from{ text-shadow:0 0 10px #ff99bb; }
+    to{ text-shadow:0 0 30px #ff3366; }
+}
+#story{
+    margin-top:25px;
+    line-height:1.9;
+    font-size:1.15rem;
+    color:#444;
+    min-height:300px;
+}
+.finalMessage{
+    display:none;
+    margin-top:20px;
+    animation:fadeIn 2s;
+}
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+.crown{
+    font-size:70px;
+    animation:bounce 1.5s infinite;
+}
+@keyframes bounce{
+    50%{
+        transform:translateY(-10px);
+    }
+}
+.award{
+    color:#ff3366;
+    font-size:1.8rem;
+    font-weight:bold;
+    margin-top:15px;
+}
+button{
+    margin-top:25px;
+    padding:14px 28px;
+    border:none;
+    border-radius:30px;
+    background:#ff4d88;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+.heart{
+    position:fixed;
+    font-size:28px;
+    animation:float 6s linear forwards;
+}
+@keyframes float{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-500px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="crown">👑</div>
+<h1>To My Dearest Mom ❤️</h1>
+<div id="story"></div>
+<div class="finalMessage" id="finalMessage">
+    <div class="award">
+        🏆 BEST MOM IN THE ENTIRE UNIVERSE 🏆
+    </div>
+    <br>
+    <h2>🎂 HAPPY BIRTHDAY MOM 🎂</h2>
+    <br>
+    <p style="line-height:1.8;color:#555;">
+        If I could choose my mother a thousand times,
+        I would choose you every single time.
+        <br><br>
+        Thank you for every sacrifice,
+        every hug, every smile,
+        every sleepless night,
+        and every moment you stood beside me.
+        <br><br>
+        No gift can ever match
+        the gift of having you as my Mom.
+        <br><br>
+        You are my first home,
+        my safest place,
+        my biggest supporter,
+        and my forever best friend. ❤️
+    </p>
+    <button onclick="sendHugs()">
+        🤗 Send Me 1000 Birthday Hugs
+    </button>
+    <h2 id="hugText" style="margin-top:20px;color:#ff3366;"></h2>
+</div>
+</div>
+<script>
+const lines = [
+"Dear Mom ❤️",
+"",
+"Before today ends, I want to tell you a little secret...",
+"",
+"When people ask me what my favorite place is...",
+"",
+"I don't think of a city, a beach or a mountain.",
+"",
+"I think of sitting beside you. 🥰",
+"",
+"When people ask me what strength looks like...",
+"",
+"I think of you. 💖",
+"",
+"When people ask me what love looks like...",
+"",
+"I think of you again. ❤️",
+"",
+"You have spent your life making mine beautiful.",
+"",
+"You have celebrated my victories, comforted my tears, and believed in me even when I doubted myself.",
+"",
+"And no matter how old I become...",
+"",
+"I will always be the little girl who feels safe with her Mom. 🌸",
+"",
+"So today is not just your birthday...",
+"",
+"It is a celebration of the most important person in my life. ✨"
+];
+let i = 0;
+function typeStory(){
+    if(i < lines.length){
+        document.getElementById("story").innerHTML +=
+        lines[i] + "<br>";
+        i++;
+        setTimeout(typeStory,1000);
+    }else{
+        document.getElementById("finalMessage").style.display="block";
+        createHearts();
+    }
+}
+typeStory();
+function createHearts(){
+    setInterval(()=>{
+        const heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="❤️";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.bottom="0px";
+        document.body.appendChild(heart);
+        setTimeout(()=>{
+            heart.remove();
+        },6000);
+    },300);
+}
+function sendHugs(){
+    document.getElementById("hugText").innerHTML =
+    "🤗 1000 Birthday Hugs Delivered Successfully! ❤️<br><br>I Love You Mom ❤️";
+    for(let i=0;i<120;i++){
+        const heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="❤️";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.bottom="0px";
+        document.body.appendChild(heart);
+    }
+}
+</script>
+</body>
+<body style="overflow:auto;">
+</html>
